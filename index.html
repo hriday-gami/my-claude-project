@@ -3,48 +3,499 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HG</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Micro+5&display=swap" rel="stylesheet">
+  <title>TCS World Travel – Button Components</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    /* ============================================================
+       CSS Custom Properties (from TCS global-v2.css)
+    ============================================================ */
+    :root {
+      /* Typography */
+      --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-weight-default: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 600;
+      --font-weight-bold: 700;
+
+      /* Transitions */
+      --ease-in-out-quad: cubic-bezier(0.42, 0, 0.58, 1);
+      --transition-time: 0.3s;
+      --transition-easing: var(--ease-in-out-quad);
+
+      /* Color Palette */
+      --color-black:        #000;
+      --color-white:        #fff;
+      --color-soft-white:   #fefefc;
+      --color-soft-black:   #17191b;
+      --color-bunker:       #24272a;
+      --color-tan:          #c0b58d;
+      --color-navy:         #062c46;
+      --color-sky-blue:     #bee1fb;
+      --color-silver:       #736e6d;
+      --color-gray-700:     #828282;
+      --color-brass-1:      #d3b684;
+      --color-brass-2:      #dfcdaf;
+      --color-brass-3:      #eeece5;
+      --color-brass-4:      #cdc6ab;
+      --color-burgundy-1:   #1c0a13;
+      --color-burgundy-2:   #2d161e;
+      --color-burgundy-3:   #58444b;
     }
 
-    html, body {
-      height: 100%;
-      width: 100%;
+    /* ============================================================
+       Reset & Base
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-family);
+      background-color: #f5f4f1;
+      color: var(--color-soft-black);
+      padding: 2rem;
+      line-height: 1.5;
     }
 
-    .hg-logo {
+    h1 {
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 0.25rem;
+    }
+
+    .page-subtitle {
+      font-size: 0.875rem;
+      color: var(--color-silver);
+      margin-bottom: 2.5rem;
+    }
+
+    .section { margin-bottom: 3rem; }
+
+    .section-title {
+      font-size: 0.65rem;
+      font-weight: var(--font-weight-bold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-silver);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .row--dark {
+      background-color: var(--color-soft-black);
+      padding: 1.25rem;
+      border-radius: 4px;
+    }
+
+    .btn-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background-color: #4c6aff;
-      padding: 16px;
-      width: 100%;
-      height: 100%;
     }
 
-    .hg-text {
-      font-family: 'Micro 5', sans-serif;
-      font-size: 80px;
-      font-weight: 400;
-      font-style: normal;
-      color: #000000;
+    .label {
+      font-size: 0.7rem;
+      color: var(--color-gray-700);
+      margin-top: 0.35rem;
       text-align: center;
-      width: 80px;
-      line-height: normal;
+    }
+
+    .label--light { color: rgba(255,255,255,0.5); }
+
+    /* ============================================================
+       BASE .btn — extracted from TCS global-v2.css
+    ============================================================ */
+    .btn {
+      background-color: var(--color-brass-1);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      color: var(--color-soft-black) !important;
+      display: inline-block;
+      letter-spacing: 0.75px;
+      text-align: center;
+      text-transform: capitalize;
+      font-size: 13px;
+      font-weight: var(--font-weight-default);
+      line-height: 1.7;
+      padding: 13px 24px;
+      min-width: 160px;
+      text-decoration: none;
+      font-family: var(--font-family);
+      transition: all var(--transition-time) var(--transition-easing);
+    }
+
+    .btn:hover { filter: brightness(0.9) saturate(1.15); }
+
+    .btn:disabled, .btn[disabled] {
+      background-color: rgba(211, 182, 132, 0.5);
+      cursor: not-allowed;
+    }
+
+    .btn:disabled:hover, .btn[disabled]:hover { filter: none; }
+
+    /* ============================================================
+       VARIANT: btn--brass-1  (primary / CTA — warm gold)
+       Used on: "Explore Trips", "Submit", "Search"
+    ============================================================ */
+    .btn--brass-1 {
+      background-color: var(--color-brass-1) !important;
+      color: var(--color-soft-black) !important;
+    }
+
+    .btn--brass-1:disabled, .btn--brass-1[disabled] {
+      background-color: rgba(211, 182, 132, 0.5);
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       VARIANT: btn--soft-black  (filled dark)
+       Used on: "Contact Us", "View Details"
+    ============================================================ */
+    .btn--soft-black {
+      background-color: var(--color-soft-black) !important;
+      color: var(--color-soft-white) !important;
+    }
+
+    .btn--soft-black:hover {
+      background-color: transparent !important;
+      border: 1px solid rgba(23, 25, 27, 0.9);
+      color: var(--color-soft-black) !important;
+      filter: none;
+    }
+
+    .btn--soft-black:disabled, .btn--soft-black[disabled] {
+      background-color: rgba(23, 25, 27, 0.5);
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       VARIANT: btn--soft-black-outline  (outlined dark)
+       Used on: header search button (with icon)
+    ============================================================ */
+    .btn--soft-black-outline {
+      background-color: transparent !important;
+      border: 1px solid rgba(23, 25, 27, 0.5);
+      color: var(--color-soft-black) !important;
+    }
+
+    .btn--soft-black-outline:hover {
+      background-color: var(--color-soft-black) !important;
+      color: var(--color-soft-white) !important;
+      border: 1px solid transparent;
+      filter: none;
+    }
+
+    .btn--soft-black-outline:disabled, .btn--soft-black-outline[disabled] {
+      border-color: rgba(23, 25, 27, 0.5);
+      background-color: transparent;
+      color: rgba(23, 25, 27, 0.5) !important;
+    }
+
+    /* ============================================================
+       VARIANT: btn--soft-white  (filled light — for dark bg)
+       Used on: "Discover the New Jet"
+    ============================================================ */
+    .btn--soft-white {
+      background-color: var(--color-soft-white) !important;
+      color: var(--color-soft-black) !important;
+    }
+
+    .btn--soft-white:hover {
+      background-color: transparent !important;
+      border: 1px solid rgba(254, 254, 252, 0.9);
+      color: var(--color-soft-white) !important;
+      filter: none;
+    }
+
+    .btn--soft-white:disabled, .btn--soft-white[disabled] {
+      background-color: rgba(254, 254, 252, 0.5);
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       VARIANT: btn--soft-white-outline  (outlined light — for dark bg)
+       Used on: mobile "Contact Us" header button
+    ============================================================ */
+    .btn--soft-white-outline {
+      background-color: transparent !important;
+      border: 1px solid rgba(254, 254, 252, 0.5);
+      color: var(--color-soft-white) !important;
+    }
+
+    .btn--soft-white-outline:hover {
+      background-color: var(--color-soft-white) !important;
+      color: var(--color-soft-black) !important;
+      border: 1px solid transparent;
+      filter: none;
+    }
+
+    .btn--soft-white-outline:disabled, .btn--soft-white-outline[disabled] {
+      border-color: rgba(254, 254, 252, 0.3);
+      color: rgba(254, 254, 252, 0.3) !important;
+    }
+
+    /* ============================================================
+       ICON BUTTON — Play  (circular, video sections)
+    ============================================================ */
+    .btn--icon-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background-color: var(--color-soft-white);
+      color: var(--color-soft-black);
+      border: none;
+      cursor: pointer;
+      min-width: unset;
+      padding: 0;
+      transition: all var(--transition-time) var(--transition-easing);
+    }
+
+    .btn--icon-play:hover { background-color: var(--color-brass-1); }
+
+    /* ============================================================
+       ICON BUTTON — Arrow  (carousel prev / next)
+    ============================================================ */
+    .btn--icon-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--color-soft-black);
+      border: none;
+      cursor: pointer;
+      min-width: unset;
+      padding: 0;
+      transition: all var(--transition-time) var(--transition-easing);
+    }
+
+    .btn--icon-arrow:hover { background-color: var(--color-brass-1); }
+
+    .btn--icon-arrow--next svg { transform: rotate(180deg); }
+
+    /* ============================================================
+       DOT / PAGINATION BUTTON  (reviews carousel)
+    ============================================================ */
+    .btn--dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 0.5px solid var(--color-soft-black);
+      background-color: transparent;
+      cursor: pointer;
+      padding: 0;
+      min-width: unset;
+      font-size: 0;
+      transition: background-color var(--transition-time) var(--transition-easing);
+    }
+
+    .btn--dot.is-active, .btn--dot:hover {
+      background-color: var(--color-soft-black);
+    }
+
+    /* ============================================================
+       WITH ICON modifier
+    ============================================================ */
+    .btn--has-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
   </style>
 </head>
 <body>
-  <div class="hg-logo">
-    <p class="hg-text">HG</p>
+
+  <h1>TCS World Travel — Button Components</h1>
+  <p class="page-subtitle">Extracted from tcsworldtravel.com · All variants, states &amp; icon buttons</p>
+
+  <!-- ─── Primary / CTA ──────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Primary &amp; CTA Buttons (Light Background)</p>
+    <div class="row">
+      <div class="btn-wrap">
+        <button class="btn btn--brass-1">Explore Trips</button>
+        <span class="label">.btn--brass-1</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-black">Contact Us</button>
+        <span class="label">.btn--soft-black</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-black-outline">Learn More</button>
+        <span class="label">.btn--soft-black-outline</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--brass-1" disabled>Explore Trips</button>
+        <span class="label">.btn--brass-1 [disabled]</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-black" disabled>Contact Us</button>
+        <span class="label">.btn--soft-black [disabled]</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-black-outline" disabled>Learn More</button>
+        <span class="label">.btn--soft-black-outline [disabled]</span>
+      </div>
+    </div>
   </div>
+
+  <!-- ─── Anchor / Link buttons ──────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Anchor Link Buttons (Light Background)</p>
+    <div class="row">
+      <div class="btn-wrap">
+        <a href="#" class="btn btn--brass-1">Discover the Big Jet Experience</a>
+        <span class="label">a.btn--brass-1</span>
+      </div>
+      <div class="btn-wrap">
+        <a href="#" class="btn btn--soft-black">View Details</a>
+        <span class="label">a.btn--soft-black</span>
+      </div>
+      <div class="btn-wrap">
+        <a href="#" class="btn btn--soft-black-outline">Design Your Journey</a>
+        <span class="label">a.btn--soft-black-outline</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Dark background buttons ────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Buttons on Dark Background</p>
+    <div class="row row--dark">
+      <div class="btn-wrap">
+        <button class="btn btn--brass-1">Explore Trips</button>
+        <span class="label label--light">.btn--brass-1</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-white">Discover the New Jet</button>
+        <span class="label label--light">.btn--soft-white</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-white-outline">Contact Us</button>
+        <span class="label label--light">.btn--soft-white-outline</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-white" disabled>Discover the New Jet</button>
+        <span class="label label--light">.btn--soft-white [disabled]</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--soft-white-outline" disabled>Contact Us</button>
+        <span class="label label--light">.btn--soft-white-outline [disabled]</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Form Submit buttons ────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Form Submit Buttons</p>
+    <div class="row">
+      <div class="btn-wrap">
+        <button type="submit" class="btn btn--brass-1">Submit</button>
+        <span class="label">Newsletter Submit</span>
+      </div>
+      <div class="btn-wrap">
+        <button type="submit" class="btn btn--brass-1">Search</button>
+        <span class="label">Search Submit</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Buttons with Icon ───────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Buttons with Icon</p>
+    <div class="row">
+      <div class="btn-wrap">
+        <button class="btn btn--soft-black-outline btn--has-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M9.68821162,12.3074081 C6.82742381,12.3074081 4.49977445,10.0157754 4.49977445,7.19925386 C4.49977445,4.38212826 6.82742381,2.09049565 9.68821162,2.09049565 C12.5496129,2.09049565 14.8772623,4.38212826 14.8772623,7.19925386 C14.8772623,10.0157754 12.5496129,12.3074081 9.68821162,12.3074081 M9.68821162,0 C5.65746405,0 2.37703676,3.22906378 2.37703676,7.19925386 C2.37703676,8.86935513 2.9629369,10.403553 3.93596059,11.6260792 L0.315649867,15.1903713 C-0.105216622,15.6041215 -0.105216622,16.2757861 0.315649867,16.6895363 C0.524856096,16.8961094 0.800934697,17 1.07639979,17 C1.35186488,17 1.62732998,16.8961094 1.83776322,16.6895363 L5.49611144,13.0865873 C6.68447644,13.9092556 8.12867428,14.3966957 9.68821162,14.3966957 C13.7207997,14.3966957 17,11.1682359 17,7.19925386 C17,3.22906378 13.7207997,0 9.68821162,0"/>
+          </svg>
+          Search Trips
+        </button>
+        <span class="label">.btn--soft-black-outline + search icon</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn--brass-1 btn--has-icon">
+          Explore Trips
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+            <path d="M1 6h14M9 1l6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="label">.btn--brass-1 + arrow icon</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Icon-only buttons ───────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Icon-Only Buttons</p>
+    <div class="row">
+      <div class="btn-wrap">
+        <button class="btn--icon-play" aria-label="Play video">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="24" viewBox="0 0 12 24" fill="none" aria-hidden="true">
+            <path fill="currentColor" d="M0 24V0l12 12L0 24Z"/>
+          </svg>
+        </button>
+        <span class="label">.btn--icon-play (86×86)</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn--icon-arrow btn--icon-arrow--prev" aria-label="Previous">
+          <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8.25 0.75L0.75 8.25M0.75 8.25L8.25 15.75M0.75 8.25L18.75 8.25" stroke="#FEFEFC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="label">.btn--icon-arrow (prev)</span>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn--icon-arrow btn--icon-arrow--next" aria-label="Next">
+          <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8.25 0.75L0.75 8.25M0.75 8.25L8.25 15.75M0.75 8.25L18.75 8.25" stroke="#FEFEFC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="label">.btn--icon-arrow (next)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Pagination dots ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Pagination Dot Buttons</p>
+    <div class="row">
+      <div class="btn-wrap">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn--dot is-active" aria-label="Slide 1" aria-current="true"></button>
+          <button class="btn--dot" aria-label="Slide 2"></button>
+          <button class="btn--dot" aria-label="Slide 3"></button>
+        </div>
+        <span class="label">.btn--dot / .btn--dot.is-active</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Quick Reference ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">All Variants Quick Reference</p>
+    <div class="row" style="flex-wrap:wrap;gap:0.75rem 1rem;">
+      <button class="btn btn--brass-1">btn--brass-1</button>
+      <button class="btn btn--soft-black">btn--soft-black</button>
+      <button class="btn btn--soft-black-outline">btn--soft-black-outline</button>
+    </div>
+    <div class="row row--dark" style="margin-top:0.75rem;flex-wrap:wrap;gap:0.75rem 1rem;">
+      <button class="btn btn--brass-1">btn--brass-1</button>
+      <button class="btn btn--soft-white">btn--soft-white</button>
+      <button class="btn btn--soft-white-outline">btn--soft-white-outline</button>
+    </div>
+  </div>
+
 </body>
 </html>
